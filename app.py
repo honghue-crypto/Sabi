@@ -22,7 +22,7 @@ CAU_HOI_GOI_Y = [
     "Tôi muốn tìm hiểu chính sách đặt hàng",
     "Làm thế nào để đổi trả sản phẩm?",
     "Thời gian giao hàng là bao lâu?",
-    "Chương trình SABECO Loyalty có quyền lợi gì?"
+    "Chương trình SABECO Loyalty có quyền lợi gì?",
 ]
 GOI_Y_O_NHAP = "Nhập câu hỏi để Sabi hỗ trợ bạn..."
 HOTLINE = "1900 0000"
