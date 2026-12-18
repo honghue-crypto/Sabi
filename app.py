@@ -7,6 +7,7 @@ rồi dán khóa API vào mục Secrets của Streamlit.
 import base64
 import html
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -235,25 +236,27 @@ if cau_hoi:
     with dang_go.container():
         with st.chat_message("assistant", avatar=ANH_BOT):
             st.markdown('<div class="dang-go"><span></span><span></span><span></span></div>', unsafe_allow_html=True)
+    
+    
     try:
-        import time
+        bat_dau = time.perf_counter()
 
-bat_dau = time.perf_counter()
+        ket_qua = client.interactions.create(**yeu_cau)
 
-ket_qua = client.interactions.create(**yeu_cau)
+        thoi_gian = time.perf_counter() - bat_dau
+        print(f"Thời gian Gemini phản hồi: {thoi_gian:.2f} giây")
 
-thoi_gian = time.perf_counter() - bat_dau
-
-print(f"Thời gian Gemini phản hồi: {thoi_gian:.2f} giây")
-
-tra_loi = ket_qua.output_text
+        tra_loi = ket_qua.output_text
         st.session_state.ma_luot_truoc = ket_qua.id
+
     except Exception as loi:
-        print("Gemini API error:", ascii(loi))  # xem trong Manage app → logs; ascii() để không lỗi trên Windows
+        print("Gemini API error:", ascii(loi))
+
         if "API_KEY_INVALID" in str(loi):
             tra_loi = "Khóa API không hợp lệ. Chủ ứng dụng hãy kiểm tra lại GEMINI_API_KEY trong Secrets."
         else:
             tra_loi = f"Hệ thống đang bận. Bạn thử lại sau hoặc gọi hotline {HOTLINE} nhé."
+
     st.session_state.tin_nhan.append({"vai": "assistant", "noi_dung": tra_loi, "gio": bay_gio()})
     st.rerun()
 
