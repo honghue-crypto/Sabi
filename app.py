@@ -249,13 +249,20 @@ if cau_hoi:
         tra_loi = ket_qua.output_text
         st.session_state.ma_luot_truoc = ket_qua.id
 
-    except Exception as loi:
-        print("Gemini API error:", ascii(loi))
+    
+    
+except Exception as loi:
+    import traceback
 
-        if "API_KEY_INVALID" in str(loi):
-            tra_loi = "Khóa API không hợp lệ. Chủ ứng dụng hãy kiểm tra lại GEMINI_API_KEY trong Secrets."
-        else:
-            tra_loi = f"Hệ thống đang bận. Bạn thử lại sau hoặc gọi hotline {HOTLINE} nhé."
+    print("===== GEMINI API ERROR =====")
+    print("Loại lỗi:", type(loi).__name__)
+    print("Chi tiết:", repr(loi))
+    traceback.print_exc()
+
+    tra_loi = (
+        f"Hệ thống chưa thể xử lý yêu cầu. "
+        f"Bạn vui lòng thử lại sau hoặc gọi hotline {HOTLINE} nhé."
+    )
 
     st.session_state.tin_nhan.append({"vai": "assistant", "noi_dung": tra_loi, "gio": bay_gio()})
     st.rerun()
