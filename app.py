@@ -219,7 +219,15 @@ if cau_hoi:
     st.session_state.tin_nhan.append({"vai": "user", "noi_dung": cau_hoi, "gio": bay_gio()})
     hien_tin("user", cau_hoi, bay_gio())
 
-    yeu_cau = {"model": MODEL, "system_instruction": HUONG_DAN, "input": cau_hoi}
+    yeu_cau = {
+    "model": MODEL,
+    "system_instruction": HUONG_DAN,
+    "input": cau_hoi,
+    "generation_config": {
+        "thinking_level": "minimal",
+        "max_output_tokens": 300
+    }
+}
     if st.session_state.ma_luot_truoc:
         yeu_cau["previous_interaction_id"] = st.session_state.ma_luot_truoc
 
@@ -228,8 +236,17 @@ if cau_hoi:
         with st.chat_message("assistant", avatar=ANH_BOT):
             st.markdown('<div class="dang-go"><span></span><span></span><span></span></div>', unsafe_allow_html=True)
     try:
-        ket_qua = client.interactions.create(**yeu_cau)
-        tra_loi = ket_qua.output_text
+        import time
+
+bat_dau = time.perf_counter()
+
+ket_qua = client.interactions.create(**yeu_cau)
+
+thoi_gian = time.perf_counter() - bat_dau
+
+print(f"Thời gian Gemini phản hồi: {thoi_gian:.2f} giây")
+
+tra_loi = ket_qua.output_text
         st.session_state.ma_luot_truoc = ket_qua.id
     except Exception as loi:
         print("Gemini API error:", ascii(loi))  # xem trong Manage app → logs; ascii() để không lỗi trên Windows
