@@ -235,33 +235,31 @@ if cau_hoi:
     dang_go = st.empty()
     with dang_go.container():
         with st.chat_message("assistant", avatar=ANH_BOT):
-            st.markdown('<div class="dang-go"><span></span><span></span><span></span></div>', unsafe_allow_html=True)
-    
-    
-    
-        try:
-            bat_dau = time.perf_counter()
+            st.markdown('<div class="dang-go"><span></span><span></span><span></span></div>', unsafe_allow_html=True)    
+        
+    try:
+        bat_dau = time.perf_counter()
 
-            ket_qua = client.interactions.create(**yeu_cau)
+        ket_qua = client.interactions.create(**yeu_cau)
 
-            thoi_gian = time.perf_counter() - bat_dau
-            print(f"Thời gian Gemini phản hồi: {thoi_gian:.2f} giây")
+        thoi_gian = time.perf_counter() - bat_dau
+        print(f"Thời gian Gemini phản hồi: {thoi_gian:.2f} giây")
 
-            tra_loi = ket_qua.output_text
-            st.session_state.ma_luot_truoc = ket_qua.id
+        tra_loi = ket_qua.output_text
+        st.session_state.ma_luot_truoc = ket_qua.id
 
-        except Exception as loi:
-            import traceback
+    except Exception as loi:
+        import traceback
 
-            print("===== GEMINI API ERROR =====")
-            print("Loai loi:", type(loi).__name__)
-            print("Chi tiet:", repr(loi))
-            traceback.print_exc()
+        print("===== GEMINI API ERROR =====")
+        print("Loai loi:", type(loi).__name__)
+        print("Chi tiet:", repr(loi))
+        traceback.print_exc()
 
-            tra_loi = (
-                f"He thong chua the xu ly yeu cau. "
-                f"Ban vui long thu lai sau hoac goi hotline {HOTLINE} nhe."
-            )
+        tra_loi = (
+            f"He thong chua the xu ly yeu cau. "
+            f"Ban vui long thu lai sau hoac goi hotline {HOTLINE} nhe."
+        )
 
 
     st.session_state.tin_nhan.append({"vai": "assistant", "noi_dung": tra_loi, "gio": bay_gio()})
